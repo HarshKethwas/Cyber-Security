@@ -86,7 +86,8 @@ The proposed lab subnet `192.168.56.0/24` does not overlap with the host's repor
 | Check host subnet overlap | Completed | Host `ipconfig` showed physical LAN 192.168.1.0/24, WSL 172.26.96.0/20, host-only 192.168.56.0/24 |
 | Disable VirtualBox host-only DHCP | Completed | Operator confirmed DHCP disabled |
 | Increase guest RAM to 4 GB and set 2 vCPU | Completed | Task Manager screenshot showed 4.0 GB memory and 2 virtual processors |
-| Complete Windows updates and evaluation activation | Pending | NAT retained for this initial connectivity step |
+| Evaluation activation | Completed | `slmgr.vbs /ato` returned `Product activated successfully`; `/xpr` displayed time-based expiry of 2027-05-27 04:36:42 (VM-reported local time) |
+| Complete Windows updates | In progress | Windows Update screenshot showed Defender intelligence, MSRT, cumulative OS security, Windows Security Platform, and .NET Framework updates installing/downloading/pending; restart and re-check still required |
 | Switch VM from NAT to Host-only | Pending | Do this only after initial update/activation work; disable any second adapter |
 | Rename Windows hostname to DC1 | Completed — verification pending | User reported successful rename and restart; run `hostname` to capture verification |
 | Configure guest static IP 192.168.56.10/24 with no gateway | Pending | Do not set final DNS until DNS role is installed |
@@ -170,6 +171,7 @@ Planned domain: `corp.test` (isolated training namespace; not a production domai
 | 2026-11-28 | Identified VirtualBox host-only interface at 192.168.56.1/24. |
 | 2026-11-28 | Disabled VirtualBox host-only DHCP server. |
 | 2026-11-29 | Confirmed 4 GB RAM and 2 virtual processors; user reported renaming the Windows hostname to `DC1` (hostname command verification pending). |
+| 2026-11-29 | Windows Server Evaluation online activation completed successfully; evaluation remains time-limited with displayed expiry 2027-05-27 04:36:42. Windows Update packages observed installing/downloading; completion pending. |
 | 2026-11-28 | Recorded remaining Phase 1 tasks; NAT-to-Host-only cutover and guest static IP are not yet verified. |
 
 ## 8. Evidence collection standard

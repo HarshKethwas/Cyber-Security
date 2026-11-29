@@ -26,7 +26,7 @@ Windows 11 Host
            |
            | Host-only network — isolated from physical LAN
            |
-           └─ DC01 — Windows Server 2025
+           └─ DC1 — Windows Server 2025
                 Static IPv4 target: 192.168.56.10/24
                 Default gateway: none
                 DNS: 192.168.56.10 after DNS role deployment
@@ -51,12 +51,12 @@ The proposed lab subnet `192.168.56.0/24` does not overlap with the host's repor
 
 | Setting | Observed value |
 |---|---|
-| VM name | DC1 (Windows hostname still to be confirmed/renamed to DC01) |
+| VM name | DC1; Windows hostname rename to DC1 reported complete, verification pending |
 | Guest OS profile | Windows Server 2025 (64-bit) |
 | Installed OS | Windows Server 2025 Standard Evaluation |
 | OS build | 26100.1 (as reported by `Get-ComputerInfo`) |
-| RAM | Initially observed as 2 GB; increase to 4 GB before role installation |
-| vCPU | Previously observed as 3; target 2 vCPU |
+| RAM | 4 GB (confirmed in Task Manager screenshot) |
+| vCPU | 2 (confirmed in Task Manager screenshot) |
 | Virtual disk | 50 GB |
 | Network adapter | Intel PRO/1000 MT Desktop |
 | Initial network mode | NAT |
@@ -85,10 +85,10 @@ The proposed lab subnet `192.168.56.0/24` does not overlap with the host's repor
 | Identify host-only adapter | Completed | Host `Get-NetAdapter` identified Ethernet 3 as VirtualBox Host-Only Ethernet Adapter |
 | Check host subnet overlap | Completed | Host `ipconfig` showed physical LAN 192.168.1.0/24, WSL 172.26.96.0/20, host-only 192.168.56.0/24 |
 | Disable VirtualBox host-only DHCP | Completed | Operator confirmed DHCP disabled |
-| Increase guest RAM to 4 GB and set 2 vCPU | Pending verification | Earlier screenshot showed 2 GB RAM and 3 processors; adjust while VM is powered off |
+| Increase guest RAM to 4 GB and set 2 vCPU | Completed | Task Manager screenshot showed 4.0 GB memory and 2 virtual processors |
 | Complete Windows updates and evaluation activation | Pending | NAT retained for this initial connectivity step |
 | Switch VM from NAT to Host-only | Pending | Do this only after initial update/activation work; disable any second adapter |
-| Set server hostname to DC01 | Pending | VM display name is DC1; Windows hostname not yet verified |
+| Rename Windows hostname to DC1 | Completed — verification pending | User reported successful rename and restart; run `hostname` to capture verification |
 | Configure guest static IP 192.168.56.10/24 with no gateway | Pending | Do not set final DNS until DNS role is installed |
 | Verify host-to-guest connectivity and no direct internet route | Pending | Capture command outputs |
 | Take clean VM snapshot | Pending | Take before AD DS installation/promotion |
@@ -112,7 +112,7 @@ Get-NetAdapter | Format-Table Name, InterfaceDescription, Status
 ### Phase 2 — Hostname, static networking, and baseline
 
 - Verify VM resource allocation.
-- Rename Windows Server to `DC01` (the VM's display name is not the same as the guest hostname).
+- Verify the guest hostname is `DC1` (the VirtualBox VM display name and Windows hostname are separate settings).
 - Switch to Host-only networking after initial updates/activation.
 - Configure `192.168.56.10/24`, with no default gateway.
 - Test connectivity to host `192.168.56.1`; verify there is no default route or unintended internet access.
@@ -124,7 +124,7 @@ Get-NetAdapter | Format-Table Name, InterfaceDescription, Status
 Planned domain: `corp.test` (isolated training namespace; not a production domain).
 
 - Install AD DS and DNS roles.
-- Promote `DC01` as the first domain controller in a new forest.
+- Promote `DC1` as the first domain controller in a new forest.
 - Understand forest/domain functional levels and DNS dependencies.
 - Validate with `Get-ADDomain`, `Get-ADForest`, `Get-ADDomainController`, and `dcdiag`.
 
@@ -169,6 +169,7 @@ Planned domain: `corp.test` (isolated training namespace; not a production domai
 | 2026-11-28 | Verified guest OS identity and Intel PRO/1000 virtual NIC. |
 | 2026-11-28 | Identified VirtualBox host-only interface at 192.168.56.1/24. |
 | 2026-11-28 | Disabled VirtualBox host-only DHCP server. |
+| 2026-11-29 | Confirmed 4 GB RAM and 2 virtual processors; user reported renaming the Windows hostname to `DC1` (hostname command verification pending). |
 | 2026-11-28 | Recorded remaining Phase 1 tasks; NAT-to-Host-only cutover and guest static IP are not yet verified. |
 
 ## 8. Evidence collection standard

@@ -1,0 +1,32 @@
+detection:
+  id: MDE-PERSIST-001
+  name: Suspicious Scheduled Task Persistence
+  platform: Microsoft Defender for Endpoint
+  table: DeviceProcessEvents
+  type: risk-scored-behavioral-detection
+  lookback: 14d
+  threshold:
+    minimum_risk_score: 40
+  scoring:
+    scheduled_task_create_or_change: 30
+    encoded_or_obfuscated_command: 30
+    hidden_or_non_profile_execution: 20
+    privileged_run_as_or_selected_schedule: 20
+    suspicious_parent_process: 20
+    selected_file_location: 20
+  severity:
+    high: 70
+    medium: 40
+    note: Scores are triage priorities, not calibrated probabilities.
+  mitre:
+    - T1053.005
+    - T1059.001
+    - T1027
+    - T1105
+  validation_required: true
+  limitations:
+    - Process telemetry does not prove task registration succeeded.
+    - Command-line indicators do not cover every scheduled-task technique.
+  tuning:
+    approach: Validate task action, parent process, user, device role, and business context before exclusions.
+    false_positive_review: Required

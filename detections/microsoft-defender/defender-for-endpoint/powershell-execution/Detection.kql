@@ -1,0 +1,50 @@
+// MDE-POWERSHELL-001
+// Name: Suspicious PowerShell Execution
+// Platform: Microsoft Defender for Endpoint
+// Table: DeviceProcessEvents
+//
+// Detects PowerShell command lines containing common indicators of
+// encoding, download activity, obfuscation, or hidden execution.
+// Treat matches as investigation leads, not proof of malicious activity.
+
+DeviceProcessEvents
+| where FileName in~ ("powershell.exe", "pwsh.exe", "powershell_ise.exe")
+| extend CmdLine = tolower(ProcessCommandLine)
+| where CmdLine has_any (
+    "-enc",
+    "-encodedcommand",
+    "iex",
+    "-executionpolicy",
+    "invoke-expression",
+    "-ep",
+    "downloadstring",
+    "downloadfile",
+    "invoke-webrequest",
+    "iwr",
+    "wget",
+    "curl",
+    "frombase64string",
+    "hidden",
+    "-w hidden",
+    "-nop",
+    "-noprofile"
+)
+| where AccountSid !in (
+    "S-1-5-18",
+    "S-1-5-19",
+    "S-1-5-20",
+    "S-1-5-15"
+)
+| summarize
+    FirstSeen = min(Timestamp),
+    LastSeen = max(Timestamp),
+    EventCount = count()
+    by
+    DeviceName,
+    AccountName,
+    AccountSid,
+    FileName,
+    ProcessCommandLine,
+    InitiatingProcessFileName,
+    InitiatingProcessCommandLine
+| sort by EventCount desc, LastSeen desc
